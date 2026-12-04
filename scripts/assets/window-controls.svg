@@ -1,0 +1,7 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="64" height="12" viewBox="0 0 64 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Window controls">
+<circle id="Close" cx="4.5" cy="6" r="4.5" fill="#CD776F"/>
+<circle id="Minimize" cx="19.5" cy="6" r="4.5" fill="#D3AB67"/>
+<circle id="Zoom" cx="34.5" cy="6" r="4.5" fill="#82A68C"/>
+</g>
+</svg>
