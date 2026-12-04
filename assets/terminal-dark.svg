@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="630" viewBox="0 0 1000 630" role="img" aria-labelledby="title description">
 <title id="title">roaldm153 · GitHub terminal</title>
-<desc id="description">ASCII portrait and ClickHouse-style tables. Profile details and links follow the image in the README.</desc>
+<desc id="description">ASCII portrait and ClickHouse-style tables of profile information, repository statistics and contributions.</desc>
 <defs><clipPath id="window"><rect width="1000" height="630" rx="11"/></clipPath>
 <path id="b24" d="M193,9Q130,15 91.5,29Q53,43 34,54L72,152Q104,137 147,124.5Q190,112 238,112Q294,112 316,126.5Q338,141 338,172Q338,190 329.5,203Q321,216 304.5,226.5Q288,237 264,245.5Q240,254 210,265Q181,275 153,288Q125,301 103,319.5Q81,338 67.5,364.5Q54,391 54,430Q54,458 61.5,484Q69,510 85.5,532Q102,554 129,570.5Q156,587 195,596L195,693L309,693L309,601Q355,597 390.5,587Q426,577 446,569L418,466Q389,478 349.5,487.5Q310,497 268,497Q220,497 201.5,480Q183,463 183,440Q183,424 189.5,413.5Q196,403 209.5,395Q223,387 242,379.5Q261,372 287,363Q326,348 359,331.5Q392,315 416,293.5Q440,272 453.5,243Q467,214 467,175Q467,148 459,121.5Q451,95 432.5,72.5Q414,50 383.5,33.5Q353,17 307,10L307,-97L193,-97L193,9Z"/>
 <path id="b29" d="M294,266Q294,390 237.5,484Q181,578 85,634L142,710Q278,635 343,519.5Q408,404 408,266Q408,129 345,17Q282,-95 146,-170L89,-94Q185,-38 239.5,52.5Q294,143 294,266Z"/>

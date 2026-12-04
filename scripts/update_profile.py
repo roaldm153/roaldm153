@@ -1,4 +1,4 @@
-"""Render both terminal themes and their accessible, linked README equivalent."""
+"""Render the two terminal images embedded in the profile README."""
 
 from base64 import b64encode
 from datetime import date, datetime
@@ -118,7 +118,7 @@ class Terminal:
         paths = "\n".join(f'<path id="{key}" d="{path}"/>' for key, path in sorted(self.used.items()))
         return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="{self.height}" viewBox="0 0 1000 {self.height}" role="img" aria-labelledby="title description">
 <title id="title">{USER} · GitHub terminal</title>
-<desc id="description">ASCII portrait and ClickHouse-style tables. Profile details and links follow the image in the README.</desc>
+<desc id="description">ASCII portrait and ClickHouse-style tables of profile information, repository statistics and contributions.</desc>
 <defs><clipPath id="window"><rect width="1000" height="{self.height}" rx="11"/></clipPath>
 {paths}
 </defs>
@@ -164,34 +164,14 @@ def render(theme, fields, repos, featured):
     return canvas.svg()
 
 
-def markdown(fields, repos, featured):
-    alt = "roaldm153’s terminal profile with an ASCII portrait, ClickHouse contributions and GitHub stats"
-    images = "".join(f"![{alt}](assets/terminal-{t}.svg#gh-{t}-mode-only)" for t in ("dark", "light"))
-    lines = [images, "", "<details>", "<summary>Profile details and links</summary>", "",
-             "| Field | Value |", "| --- | --- |"]
-    lines.extend(f"| {k} | {v} |" for k, v in fields)
-    lines += ["", f"[LinkedIn]({LINKEDIN})", "",
-              "| Repository | Commits | Lines added | Lines removed | PRs |",
-              "| --- | ---: | ---: | ---: | ---: |"]
-    for slug, commits, added, removed, prs in repos:
-        lines.append(f"| [{slug}](https://github.com/{slug}) | {commits} | {added:,} | {removed:,} | {prs} |")
-    lines += ["", "| Project | Feature | Lines changed |", "| --- | --- | ---: |"]
-    for slug, feature, size, url in featured:
-        # A PR title is untrusted text, including when it contains Markdown syntax.
-        safe = escape(feature).replace("\\", "\\\\")
-        for char in "|[]*`_!~":
-            safe = safe.replace(char, "\\" + char)
-        lines.append(f"| [{slug}]({url}) | {safe} | {size:,} |")
-    return "\n".join(lines + ["", "</details>", ""])
-
-
 def main():
     today = datetime.now(ZoneInfo("Europe/Moscow")).date()
     repos, featured = profile_data(today)
     fields = status_rows(today)
-    outputs = {ROOT / "README.md": markdown(fields, repos, featured)}
-    for theme in THEMES:
-        outputs[ROOT / "assets" / f"terminal-{theme}.svg"] = render(theme, fields, repos, featured)
+    outputs = {
+        ROOT / "assets" / f"terminal-{theme}.svg": render(theme, fields, repos, featured)
+        for theme in THEMES
+    }
     for path, content in outputs.items():
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(content, encoding="utf-8")
